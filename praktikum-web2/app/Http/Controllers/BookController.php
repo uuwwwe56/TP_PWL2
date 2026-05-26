@@ -68,9 +68,10 @@ class BookController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show($id)
     {
-        //
+        $book=Book::with('bookshelf')->findOrFail($id);
+        return view('books.detail',compact('book'));
     }
 
     /**

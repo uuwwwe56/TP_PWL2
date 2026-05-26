@@ -3,9 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Spatie\Permission\Models\Role;
 
@@ -16,8 +14,8 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        Role::create(['name' => 'pustakawan']);
-        Role::create(['name' => 'mahasiswa']);
+        Role::findOrCreate('pustakawan');
+        Role::findOrCreate('mahasiswa');
 
         User::create([
             'npm' => 001,

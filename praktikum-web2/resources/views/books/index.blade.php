@@ -8,10 +8,17 @@
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="flex justify-end m-4">
+                <div class="flex justify-end gap-3 m-4">
+
+                    <a href="{{ route('bookshelf.index') }}"
+                        class="inline-flex items-center px-4 py-2 bg-blue-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-blue-700 transition">
+                        Bookshelves
+                    </a>
+
                     <x-primary-button tag="a" href="{{ route('book.create') }}">
                         Add Book
                     </x-primary-button>
+
                 </div>
                 <x-table>
                     <x-slot name="head">
@@ -39,17 +46,30 @@
                                 </td>
                                 <td>{{ $book->bookshelf->name }}</td>
                                 <td>
-                                    <x-primary-button tag="a"
-                                        href="{{ route('book.edit', $book->id) }}">Edit</x-primary-button>
-                                    <form action="{{ route('book.destroy', $book->id) }}" method="POST"
-                                        onsubmit="return confirm('Yakin hapus data ini?')">
-                                        @csrf
-                                        @method('DELETE')
+                                    <div class="flex items-center gap-2">
 
-                                        <x-danger-button type="submit">
-                                            Delete
-                                        </x-danger-button>
-                                    </form>
+                                        <x-primary-button tag="a" href="{{ route('book.edit', $book->id) }}">
+                                            Edit
+                                        </x-primary-button>
+
+                                        <a href="{{ route('book.detail', $book->id) }}"
+                                            class="inline-flex items-center px-4 py-2 bg-blue-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-blue-700 transition">
+                                            Detail
+                                        </a>
+
+                                        <form action="{{ route('book.destroy', $book->id) }}" method="POST"
+                                            onsubmit="return confirm('Yakin hapus data ini?')">
+
+                                            @csrf
+                                            @method('DELETE')
+
+                                            <x-danger-button type="submit">
+                                                Delete
+                                            </x-danger-button>
+
+                                        </form>
+
+                                    </div>
                                 </td>
                             </tr>
                         @endforeach
